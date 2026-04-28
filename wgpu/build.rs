@@ -4,9 +4,14 @@ fn main() {
         Emscripten: { all(target_arch = "wasm32", target_os = "emscripten") },
         web: { all(target_arch = "wasm32", not(Emscripten), feature = "web") },
 
+        // Allow `fragile-send-sync-non-atomic-wasm` to provide the unsafe
+        // Send/Sync impls even when `target_feature = "atomics"` is on. The
+        // safety contract (wgpu types stay on the thread that created them)
+        // is the caller's responsibility either way; the feature name is
+        // historical.
         send_sync: { any(
             native,
-            all(feature = "fragile-send-sync-non-atomic-wasm", not(target_feature = "atomics"))
+            feature = "fragile-send-sync-non-atomic-wasm"
         ) },
 
         // Backends - keep this in sync with `wgpu-core/Cargo.toml` & docs in `wgpu/Cargo.toml`

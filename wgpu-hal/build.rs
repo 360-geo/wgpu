@@ -1,9 +1,10 @@
 fn main() {
     cfg_aliases::cfg_aliases! {
         native: { not(target_arch = "wasm32") },
+        // See wgpu/build.rs — extend `fragile-send-sync-non-atomic-wasm` to atomics.
         send_sync: { any(
             not(target_arch = "wasm32"),
-            all(feature = "fragile-send-sync-non-atomic-wasm", not(target_feature = "atomics"))
+            feature = "fragile-send-sync-non-atomic-wasm"
         ) },
         webgl: { all(target_arch = "wasm32", not(target_os = "emscripten"), gles) },
         Emscripten: { all(target_os = "emscripten", gles) },
