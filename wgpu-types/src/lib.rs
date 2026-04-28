@@ -7679,71 +7679,48 @@ pub use send_sync::*;
 
 #[doc(hidden)]
 mod send_sync {
+    // See wgpu/build.rs — extend `fragile-send-sync-non-atomic-wasm` to atomics.
     pub trait WasmNotSendSync: WasmNotSend + WasmNotSync {}
     impl<T: WasmNotSend + WasmNotSync> WasmNotSendSync for T {}
     #[cfg(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     ))]
     pub trait WasmNotSend: Send {}
     #[cfg(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     ))]
     impl<T: Send> WasmNotSend for T {}
     #[cfg(not(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     )))]
     pub trait WasmNotSend {}
     #[cfg(not(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     )))]
     impl<T> WasmNotSend for T {}
 
     #[cfg(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     ))]
     pub trait WasmNotSync: Sync {}
     #[cfg(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     ))]
     impl<T: Sync> WasmNotSync for T {}
     #[cfg(not(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     )))]
     pub trait WasmNotSync {}
     #[cfg(not(any(
         not(target_arch = "wasm32"),
-        all(
-            feature = "fragile-send-sync-non-atomic-wasm",
-            not(target_feature = "atomics")
-        )
+        feature = "fragile-send-sync-non-atomic-wasm"
     )))]
     impl<T> WasmNotSync for T {}
 }
